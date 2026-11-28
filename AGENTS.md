@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Light mode only: no `.dark` theme or dark backgrounds; dark blue is an accent/text token. Why: user requirement.
+- Auth state comes from `AuthProvider` (src/lib/auth.tsx); pages wrap in `AppShell`, which redirects signed-out users to /auth. Why: Supabase session lives in the browser.
+- Report data is read/written from the browser Supabase client with RLS (all signed-in users read, owners write). Why: map shows everyone's reports.
+- Leaflet is imported dynamically inside `MapView`'s effect. Why: it touches `window` and breaks SSR.
+- Required-field rules for reports live in src/lib/validacion.ts with tests. Why: no report saves with missing data.
